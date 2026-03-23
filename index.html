@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Ai Sasaki</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&family=Zen+Old+Mincho:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vintage-navy: #4a5d7e;
+            --soft-cream: #f9f7f2;
+            --pale-blue: #d9e2ec;
+            --retro-accent: #e29578;
+        }
+
+        body {
+            background-color: var(--soft-cream);
+            color: var(--vintage-navy);
+            font-family: 'Zen Old Mincho', serif;
+            margin: 0;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* 粒子のようなノイズエフェクト */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(249, 247, 242, 0.8), rgba(249, 247, 242, 0.8)),
+                        url('https://images.unsplash.com/photo-1516533075015-a3838414c3ca?auto=format&fit=crop&q=80&w=2000') no-repeat center/cover;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(74, 93, 126, 0.1);
+            border-radius: 2px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            font-family: 'Kiwi Maru', serif;
+            letter-spacing: 0.2em;
+            border-bottom: 1px solid var(--vintage-navy);
+            display: inline-block;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .memory-box {
+            transition: transform 0.3s ease;
+        }
+
+        .memory-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .puzzle-piece {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            background-color: var(--pale-blue);
+            mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20,12V10A2,2 0 0,0 18,8H16.5C16.82,7.4 17,6.72 17,6A3,3 0 0,0 14,3A3,3 0 0,0 11,6C11,6.72 11.18,7.4 11.5,8H10A2,2 0 0,0 8,10V11.5C7.4,11.18 6.72,11 6,11A3,3 0 0,0 3,14A3,3 0 0,0 6,17C6.72,17 7.4,16.82 8,16.5V18A2,2 0 0,0 10,20H12V22H16V20H18A2,2 0 0,0 20,18V16.5C20.6,16.82 21.28,17 22,17V13C21.28,13 20.6,13.18 20,13.5V12Z' /%3E%3C/svg%3E") center/contain no-repeat;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20,12V10A2,2 0 0,0 18,8H16.5C16.82,7.4 17,6.72 17,6A3,3 0 0,0 14,3A3,3 0 0,0 11,6C11,6.72 11.18,7.4 11.5,8H10A2,2 0 0,0 8,10V11.5C7.4,11.18 6.72,11 6,11A3,3 0 0,0 3,14A3,3 0 0,0 6,17C6.72,17 7.4,16.82 8,16.5V18A2,2 0 0,0 10,20H12V22H16V20H18A2,2 0 0,0 20,18V16.5C20.6,16.82 21.28,17 22,17V13C21.28,13 20.6,13.18 20,13.5V12Z' /%3E%3C/svg%3E") center/contain no-repeat;
+        }
+
+        .fade-in {
+            animation: fadeIn 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            background-color: var(--vintage-navy);
+            color: var(--soft-cream);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="fade-in">
+            <p class="text-sm tracking-widest mb-4 opacity-70">2009.04.12</p>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tighter">佐々木 藍</h1>
+            <p class="text-lg italic opacity-80">Ai Sasaki</p>
+        </div>
+        <div class="absolute bottom-10 animate-bounce opacity-40">
+            ↓
+        </div>
+    </section>
+
+    <!-- Basic Info -->
+    <section class="max-w-4xl mx-auto py-24 px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1">
+                <h2 class="section-title">Profile</h2>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-4">
+                        <span class="w-24 text-xs opacity-60 uppercase tracking-widest">Birthday</span>
+                        <span class="text-lg">平成21年4月12日</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <span class="w-24 text-xs opacity-60 uppercase tracking-widest">Blood Type</span>
+                        <span class="text-lg">A型</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <span class="w-24 text-xs opacity-60 uppercase tracking-widest">Hobby</span>
+                        <span class="text-lg flex items-center gap-2">パズル <span class="puzzle-piece"></span></span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <span class="w-24 text-xs opacity-60 uppercase tracking-widest">School</span>
+                        <span class="text-lg">八束学園 出身</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <span class="w-24 text-xs opacity-60 uppercase tracking-widest">Favorite Color</span>
+                        <span class="text-lg px-3 py-1 bg-[#4a5d7e] text-white rounded-full text-sm">紺色</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="order-1 md:order-2">
+                <div class="glass-card p-4 rotate-2">
+                    <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=800" alt="Atmospheric photo" class="w-full h-80 object-cover grayscale-[30%] contrast-[90%]">
+                    <p class="mt-4 text-center text-sm italic opacity-60">- quiet afternoon</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fave Section -->
+    <section class="bg-[#d9e2ec33] py-24 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="section-title">Favorite</h2>
+            <div class="mt-8 flex flex-col items-center">
+                <p class="text-sm tracking-widest opacity-60 mb-2 uppercase">My Favorite Character</p>
+                <h3 class="text-3xl font-bold mb-4">リトル・ミー</h3>
+                <p class="max-w-md mx-auto opacity-80 leading-loose">
+                    自由で、自分に正直な。 <br>
+                    そんなリトル・ミーの強さに惹かれます。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memories -->
+    <section class="max-w-5xl mx-auto py-24 px-6">
+        <h2 class="section-title block text-center mx-auto mb-16">Memories</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Elementary -->
+            <div class="memory-box glass-card p-8">
+                <span class="text-[0.6rem] uppercase tracking-[0.3em] opacity-40">Elementary School</span>
+                <h4 class="text-xl font-bold my-4">小学生の時</h4>
+                <p class="text-sm opacity-80 leading-relaxed">
+                    毎日自転車で遊びに行った日々。<br>
+                    どこまでも行ける気がしていた、<br>
+                    あの風の匂い。
+                </p>
+            </div>
+            <!-- Junior High -->
+            <div class="memory-box glass-card p-8 md:translate-y-8">
+                <span class="text-[0.6rem] uppercase tracking-[0.3em] opacity-40">Junior High School</span>
+                <h4 class="text-xl font-bold my-4">中学生の時</h4>
+                <p class="text-sm opacity-80 leading-relaxed">
+                    最後の体育祭での優勝。<br>
+                    仲間と声を枯らして応援した、<br>
+                    最高に熱かった夏。
+                </p>
+            </div>
+            <!-- High School -->
+            <div class="memory-box glass-card p-8">
+                <span class="text-[0.6rem] uppercase tracking-[0.3em] opacity-40">High School</span>
+                <h4 class="text-xl font-bold my-4">高校生の時</h4>
+                <p class="text-sm opacity-80 leading-relaxed">
+                    今は、部活動に打ち込む毎日。<br>
+                    一つのことに没頭する時間は、<br>
+                    きっと一生の宝物。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future -->
+    <section class="py-24 px-6 bg-white bg-opacity-40">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="section-title">Future</h2>
+            <p class="text-2xl md:text-4xl mt-8 font-light tracking-widest">
+                いつか、<span class="underline decoration-1 underline-offset-8">海外旅行</span>へ。
+            </p>
+            <p class="mt-12 opacity-60 text-sm">
+                まだ見ぬ景色、まだ知らぬ空気。<br>
+                広い世界をこの目で見たい。
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p class="mb-2">Ai Sasaki Portfolio</p>
+        <p class="opacity-50">&copy; 2024 Memory Lane. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
